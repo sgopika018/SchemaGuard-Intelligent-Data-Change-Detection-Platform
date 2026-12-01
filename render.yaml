@@ -1,0 +1,16 @@
+
+services:
+  # Backend - FastAPI
+  - type: web
+    name: schemaguard-backend
+    runtime: python
+    rootDir: api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+
+  # Frontend - React/Vite
+  - type: web
+    name: schemaguard-frontend
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
